@@ -24,6 +24,7 @@ Each agent reads this file through its own path (DSH `~/.dsh/AGENTS.md`, Codex
 3. Before a history edit, check jj workspace ownership and run `jj status` in each affected workspace. Then run `jj-rewrite-preflight <full-commit-id>`.
 4. Never rewrite a revision that another workspace holds as `@` or builds on.
 5. After a rebase, check `jj log -r 'conflicts()'`. Resolve conflicts on the target line.
+6. Land all ready work in one queue pass: green lines land, fix every red together in one pass and requeue, and rely on the land lock instead of polling for "no land running". Agents may land themselves.
 
 ## Evidence and definition of done
 
@@ -32,7 +33,7 @@ Each agent reads this file through its own path (DSH `~/.dsh/AGENTS.md`, Codex
 3. Reproduce before you fix. State a falsifiable root cause.
 4. A regression check fails before the fix and passes after. A test that cannot fail proves nothing.
 5. Report `Verified: <command> → <result>` and `Unverified: <what>`.
-6. Run `pnpm test`, `pnpm lint`, `pnpm typecheck`, `pnpm fmt` once before the final summary, not after each change.
+6. Run only the narrowest scoped checks; never run full suites on the local orchestrator machine, and run checks on remote fleet hosts when the project provides a remote runner.
 7. Keep evidence compact: the narrowest command, the full log in an artifact if needed, failures separate from known baselines.
 8. UI work: drive the real app. Investigate browser behavior in the running app: correlate console, network, DOM and computed styles. Take screenshots when I ask for visual proof.
 9. Data or infrastructure: inspect the live service and storage before you change state. Protect data and queued work. Warn before you interrupt a process or service.
