@@ -174,8 +174,7 @@ A reply that shows work or asks something has two sections, in this order.
 **`SHOWCASE`** holds the work, indexed so it can be answered precisely: `1`, `2`, `3`; `A1`, `A2`, `B1` for several sections. Inside it:
 
 1. One terse line per item: status glyph, claim, proof (`1. ✓ start-thread 21/21`). No word quota; cut filler, keep facts.
-2. The key logic as a ```` ```diff ```` block: changed lines, verbatim, before and after.
-3. Skipped regions as `⋯ L1-9: what lives there`.
+2. Skipped regions as `⋯ L1-9: what lives there`.
 
 A `✓` means you ran it. An unverified claim is `⚠`, never `✓`.
 
