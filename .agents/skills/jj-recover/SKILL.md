@@ -113,6 +113,10 @@ drop whole blocks with zero conflict markers (only tree-equality detects it).
 - `jj op restore <op>` restores **to** that state, including its effects.
 - Stale working copies after cross-workspace rewrites: re-materialize with
   `jj new <tip>` inside the affected workspace.
+- After `jj workspace update-stale` an unsaved file can be gone from the folder. It
+  is not lost: jj keeps it in the change's other, divergent copy. Find it with
+  `jj log --ignore-working-copy -r 'change_id(<change>) ~ @'`, bring it back with
+  `jj restore --from <that commit> <file>`.
 - `$`-paths: `jj` treats path arguments as fileset expressions. Escape the path
   for jj's fileset syntax; don't pass a bare path to `jj file show`.
 - Empty `wip` heads multiply from workspace churn; sweep with a fixpoint loop
